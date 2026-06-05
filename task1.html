@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>IELTS Academic Writing Task 1</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: white;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* MAIN */
+    .container {
+      display: flex;
+      height: calc(100vh - 60px);
+    }
+
+    /* LEFT PANEL */
+    .left-panel {
+      width: 50%;
+      padding: 20px;
+      overflow-y: auto;
+      padding-bottom: 60px;
+    }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      width: 50%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 60px;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 1px;
+      background: #ccc;
+    }
+
+    .back {
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .back:hover {
+      background: #dededf;
+    }
+
+    /* BOX */
+    .task-box {
+      background: #f1f2ec;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+    }
+
+    .question {
+      margin-bottom: 15px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* CHART */
+    .chart {
+      margin-bottom: 15px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .chart svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .chart-type-tag {
+      display: inline-block;
+      background: #e8f0fe;
+      color: #1a56db;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    /* TEXTAREA */
+   textarea {
+      width: 100%;
+      height: 80%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      resize: none;
+    }
+
+    .words {
+      margin-top: 10px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .words.ok {
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background: #e9e9e9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      font-weight: bold;
+      border-top: 1px solid #ccc;
+      font-size: 18px;
+    }
+
+    .footer .check {
+     padding: 7px 25px;
+     font-size: 25px;
+     background: #fff;
+     border: none;
+     cursor: pointer;
+    }
+
+    .footer .check:hover {
+      background: #f0f0f0;
+    }
+
+    /* Timer */
+    .timer {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .timer.warning {
+      color: #dc2626;
+    }
+
+    /* OVERLAY */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(243, 244, 246, 0.93);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .overlay.on {
+      display: flex;
+    }
+
+    .spin {
+      width: 44px;
+      height: 44px;
+      border: 3px solid #e0e0e0;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: sp .7s linear infinite;
+    }
+
+    @keyframes sp {
+      to { transform: rotate(360deg); }
+    }
+
+    .ov-msg {
+      font-size: 15px;
+      color: #555;
+      font-weight: 500;
+      text-align: center;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+
+    .dots::after {
+      content: '';
+      animation: dt 1.5s infinite steps(3);
+    }
+
+    @keyframes dt {
+      0% { content: '.'; }
+      33% { content: '..'; }
+      66% { content: '...'; }
+      100% { content: '.'; }
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 70px;
+      right: 24px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .25s;
+      pointer-events: none;
+      z-index: 9999;
+      max-width: 320px;
+    }
+
+    .toast.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FEEDBACK */
+    .feedback-page {
+      display: none;
+      padding: 28px 32px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding-bottom: 70px;
+    }
+
+    .feedback-page.visible {
+      display: block;
+    }
+
+    .fb-hero {
+      background: linear-gradient(135deg, #1a1a1a, #2e2e2e);
+      border-radius: 20px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fb-hl h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .fb-hl p {
+      font-size: 13px;
+      color: #999;
+    }
+
+    .band-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, .15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-num {
+      font-size: 34px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .b-lbl {
+      font-size: 10px;
+      color: #888;
+      letter-spacing: .5px;
+      margin-top: 2px;
+    }
+
+    .crit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cc {
+      background: #fff;
+      border: 1px solid #ececec;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .cc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .cc-name {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: #6b6b6b;
+    }
+
+    .cc-sc {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .bar-bg {
+      height: 4px;
+      background: #f0f0f0;
+      border-radius: 2px;
+      margin: 8px 0;
+    }
+
+    .bar-f {
+      height: 4px;
+      border-radius: 2px;
+      transition: .5s;
+    }
+
+    .cc-cm {
+      font-size: 13px;
+      color: #6b6b6b;
+      line-height: 1.6;
+    }
+
+    .tags-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tbox {
+      background: #fff;
+      border: 1px solid #ececec;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .t-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: #9b9b9b;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      margin: 3px 3px 3px 0;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .tg { background: #ecfdf5; color: #065f46; }
+    .tr { background: #fef2f2; color: #991b1b; }
+
+    .fb-box {
+      background: #fff;
+      border: 1px solid #ececec;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .fb-box-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: #9b9b9b;
+      margin-bottom: 10px;
+    }
+
+    .fb-box p, .ct {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #6b6b6b;
+    }
+
+    .err {
+      background: #fef9c3;
+      color: #713f12;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-weight: 600;
+      border-bottom: 2px solid #fbbf24;
+    }
+
+    .orig-box {
+      background: #fafafa;
+      border: 1px solid #ececec;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .fb-acts {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fb-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+
+    .btn-ol {
+      padding: 10px 20px;
+      border: 1.5px solid #e0e0e0;
+      background: #fff;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .btn-ol:hover { border-color: #aaa; }
+
+    .btn-dk {
+      padding: 10px 20px;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .btn-dk:hover { background: #333; }
+
+    .prompt-recap {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #92400e;
+    }
+
+    /* API KEY notice */
+    .api-notice {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #991b1b;
+      margin-bottom: 12px;
+    }
+      #ta {
+      font-size: 17px;
+      padding-top: 15px;
+      padding-left: 15px;
+    }
+    .previous {
+  padding: 7px 25px;
+  font-size: 25px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  margin-right: 8px;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- EDITOR PAGE -->
+  <div id="editor-page">
+    <header class="header">
+      <div class="left">
+        <button class="back" onclick="window.location.href = './index.html'">← Back</button>
+      </div>
+      <div class="right">
+        <span class="timer" id="t-disp">20:00</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+        <div class="task-box">
+          <h3>Task 1</h3>
+          <p>You should spend about 20 minutes on this task. Write at least 150 words.</p>
+        </div>
+
+        <div class="question" id="question-text"></div>
+
+        <div class="chart" id="chart-area">
+          <div class="chart-type-tag" id="chart-type-tag"></div>
+          <div class="chart-title chart-label" id="chart-title-label"></div>
+          <div id="chart-body"></div>
+        </div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="divider"></div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+        <textarea id="ta" placeholder="Start writing your essay here..." oninput="onType()"></textarea>
+        <p class="words" id="wc-el">Words: 0</p>
+      </div>
+    </main>
+
+   <div class="footer">
+  <span>Task 1</span>
+  <div style="position:absolute; right:0px; display:flex;">
+    <button class="previous" onclick="window.location.href='./task2.html'">></button>
+    <button class="check" onclick="doSubmit()">✔</button>
+  </div>
+</div>
+  </div>
+
+  <!-- FEEDBACK PAGE -->
+  <div id="feedback-page" class="feedback-page">
+    <div class="fb-acts">
+      <div class="fb-title">Feedback Results</div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-ol" onclick="startNew()">Try Again →</button>
+      </div>
+    </div>
+
+    <div class="fb-hero">
+      <div class="fb-hl">
+        <h2>AI Examiner Feedback</h2>
+        <p id="fb-meta">Evaluated just now</p>
+      </div>
+      <div class="band-ring" id="b-ring">
+        <div class="b-num" id="b-num">—</div>
+        <div class="b-lbl">BAND</div>
+      </div>
+    </div>
+
+    <div class="prompt-recap" id="fb-prompt"></div>
+
+    <div class="crit-grid" id="crit-g"></div>
+
+    <div class="tags-grid">
+      <div class="tbox"><div class="t-lbl">✅ Strengths</div><div id="fb-str"></div></div>
+      <div class="tbox"><div class="t-lbl">📈 Areas to Improve</div><div id="fb-imp"></div></div>
+    </div>
+
+    <div class="fb-box">
+      <div class="fb-box-lbl">Overall Examiner Comment</div>
+      <p id="fb-overall"></p>
+    </div>
+
+    <div class="fb-box">
+      <div class="fb-box-lbl">Corrected Essay <span style="font-weight:400;color:#9b9b9b">(errors in yellow)</span></div>
+      <div class="ct" id="fb-corr"></div>
+    </div>
+
+    <div class="orig-box">
+      <div class="fb-box-lbl">Your Original Essay</div>
+      <p style="font-size:14px;line-height:1.9;color:#6b6b6b" id="fb-orig"></p>
+    </div>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="ov">
+    <div class="spin"></div>
+    <div class="ov-msg" id="ov-msg">AI Examiner is reading your essay<span class="dots"></span></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ═══════════════════════════════════════
+    // ⚠️  PASTE YOUR API KEY HERE:
+    const API_KEY = 'YOUR_ANTHROPIC_API_KEY_HERE';
+    // ═══════════════════════════════════════
+
+    // ─── TASK 1 PROMPTS WITH SVG CHARTS ─────────────────────────────
+    const T1P = [
+      {
+        title: 'University Graduates in Canada (1992–2007)',
+        q: 'The bar chart below shows the number of university graduates in Canada from 1992 to 2007. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chart: `<svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+          <line x1="60" y1="20" x2="60" y2="195" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="60" y1="195" x2="545" y2="195" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="60" y1="155" x2="545" y2="155" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="115" x2="545" y2="115" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="75" x2="545" y2="75" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="35" x2="545" y2="35" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="52" y="199" text-anchor="end" font-size="11" fill="#9ca3af">0</text>
+          <text x="52" y="159" text-anchor="end" font-size="11" fill="#9ca3af">50k</text>
+          <text x="52" y="119" text-anchor="end" font-size="11" fill="#9ca3af">100k</text>
+          <text x="52" y="79" text-anchor="end" font-size="11" fill="#9ca3af">150k</text>
+          <text x="52" y="39" text-anchor="end" font-size="11" fill="#9ca3af">200k</text>
+          <rect x="75"  y="99"  width="40" height="96"  fill="url(#g1)" rx="3"/>
+          <rect x="135" y="91"  width="40" height="104" fill="url(#g1)" rx="3"/>
+          <rect x="195" y="82"  width="40" height="113" fill="url(#g1)" rx="3"/>
+          <rect x="255" y="75"  width="40" height="120" fill="url(#g1)" rx="3"/>
+          <rect x="315" y="66"  width="40" height="129" fill="url(#g1)" rx="3"/>
+          <rect x="375" y="55"  width="40" height="140" fill="url(#g1)" rx="3"/>
+          <rect x="435" y="47"  width="40" height="148" fill="url(#g1)" rx="3"/>
+          <rect x="495" y="37"  width="40" height="158" fill="url(#g1)" rx="3"/>
+          <text x="95"  y="212" text-anchor="middle" font-size="11" fill="#6b7280">1992</text>
+          <text x="155" y="212" text-anchor="middle" font-size="11" fill="#6b7280">1994</text>
+          <text x="215" y="212" text-anchor="middle" font-size="11" fill="#6b7280">1996</text>
+          <text x="275" y="212" text-anchor="middle" font-size="11" fill="#6b7280">1998</text>
+          <text x="335" y="212" text-anchor="middle" font-size="11" fill="#6b7280">2000</text>
+          <text x="395" y="212" text-anchor="middle" font-size="11" fill="#6b7280">2002</text>
+          <text x="455" y="212" text-anchor="middle" font-size="11" fill="#6b7280">2004</text>
+          <text x="515" y="212" text-anchor="middle" font-size="11" fill="#6b7280">2007</text>
+          <text x="95"  y="95"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">120k</text>
+          <text x="155" y="87"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">128k</text>
+          <text x="215" y="78"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">135k</text>
+          <text x="275" y="71"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">140k</text>
+          <text x="335" y="62"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">148k</text>
+          <text x="395" y="51"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">158k</text>
+          <text x="455" y="43"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">165k</text>
+          <text x="515" y="33"  text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="600">175k</text>
+          <text x="14" y="115" text-anchor="middle" font-size="11" fill="#6b7280" transform="rotate(-90,14,115)">Graduates</text>
+        </svg>`
+      },
+      {
+        title: 'Household Ownership vs Renting in England & Wales (1918–2011)',
+        q: 'The line graph below shows the percentage of households in owned and rented accommodation in England and Wales between 1918 and 2011. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chart: `<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <line x1="60" y1="20" x2="60" y2="195" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="60" y1="195" x2="545" y2="195" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="60" y1="155" x2="545" y2="155" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="115" x2="545" y2="115" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="75" x2="545" y2="75" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="35" x2="545" y2="35" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="52" y="199" text-anchor="end" font-size="11" fill="#9ca3af">0%</text>
+          <text x="52" y="159" text-anchor="end" font-size="11" fill="#9ca3af">25%</text>
+          <text x="52" y="119" text-anchor="end" font-size="11" fill="#9ca3af">50%</text>
+          <text x="52" y="79" text-anchor="end" font-size="11" fill="#9ca3af">75%</text>
+          <text x="52" y="39" text-anchor="end" font-size="11" fill="#9ca3af">100%</text>
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"
+            points="80,158 150,144 220,134 290,121 360,110 420,102 460,87 500,84 540,91"/>
+          <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6,3"
+            points="80,72 150,86 220,96 290,109 360,120 420,128 460,142 500,145 540,139"/>
+          <circle cx="80"  cy="158" r="4" fill="#2563eb"/>
+          <circle cx="150" cy="144" r="4" fill="#2563eb"/>
+          <circle cx="220" cy="134" r="4" fill="#2563eb"/>
+          <circle cx="290" cy="121" r="4" fill="#2563eb"/>
+          <circle cx="360" cy="110" r="4" fill="#2563eb"/>
+          <circle cx="420" cy="102" r="4" fill="#2563eb"/>
+          <circle cx="460" cy="87"  r="4" fill="#2563eb"/>
+          <circle cx="500" cy="84"  r="4" fill="#2563eb"/>
+          <circle cx="540" cy="91"  r="4" fill="#2563eb"/>
+          <circle cx="80"  cy="72"  r="4" fill="#f59e0b"/>
+          <circle cx="150" cy="86"  r="4" fill="#f59e0b"/>
+          <circle cx="220" cy="96"  r="4" fill="#f59e0b"/>
+          <circle cx="290" cy="109" r="4" fill="#f59e0b"/>
+          <circle cx="360" cy="120" r="4" fill="#f59e0b"/>
+          <circle cx="420" cy="128" r="4" fill="#f59e0b"/>
+          <circle cx="460" cy="142" r="4" fill="#f59e0b"/>
+          <circle cx="500" cy="145" r="4" fill="#f59e0b"/>
+          <circle cx="540" cy="139" r="4" fill="#f59e0b"/>
+          <text x="80"  y="212" text-anchor="middle" font-size="10" fill="#6b7280">1918</text>
+          <text x="150" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1939</text>
+          <text x="220" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1953</text>
+          <text x="290" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1961</text>
+          <text x="360" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1971</text>
+          <text x="420" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1981</text>
+          <text x="460" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1991</text>
+          <text x="500" y="212" text-anchor="middle" font-size="10" fill="#6b7280">2001</text>
+          <text x="540" y="212" text-anchor="middle" font-size="10" fill="#6b7280">2011</text>
+          <rect x="180" y="228" width="12" height="4" fill="#2563eb" rx="2"/>
+          <text x="196" y="234" font-size="11" fill="#374151">Owned</text>
+          <line x1="270" y1="230" x2="282" y2="230" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,2"/>
+          <text x="286" y="234" font-size="11" fill="#374151">Rented</text>
+          <text x="14" y="115" text-anchor="middle" font-size="11" fill="#6b7280" transform="rotate(-90,14,115)">Percentage</text>
+        </svg>`
+      },
+      {
+        title: 'Energy Sources: 1985 vs 2015',
+        q: 'The pie charts below show the main sources of energy for a European country in 1985 and 2015. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chart: `<svg viewBox="0 0 560 245" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <text x="145" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">1985</text>
+          <path d="M145,115 L145,35 A80,80 0 0,1 221,75 Z" fill="#1d4ed8"/>
+          <path d="M145,115 L221,75 A80,80 0 0,1 186,190 Z" fill="#3b82f6"/>
+          <path d="M145,115 L186,190 A80,80 0 0,1 97,182 Z" fill="#93c5fd"/>
+          <path d="M145,115 L97,182 A80,80 0 0,1 145,35 Z" fill="#bfdbfe"/>
+          <text x="415" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">2015</text>
+          <path d="M415,115 L415,35 A80,80 0 0,1 491,90 Z" fill="#1d4ed8"/>
+          <path d="M415,115 L491,90 A80,80 0 0,1 495,155 Z" fill="#3b82f6"/>
+          <path d="M415,115 L495,155 A80,80 0 0,1 435,192 Z" fill="#93c5fd"/>
+          <path d="M415,115 L435,192 A80,80 0 0,1 350,168 Z" fill="#bfdbfe"/>
+          <path d="M415,115 L350,168 A80,80 0 0,1 415,35 Z" fill="#10b981"/>
+          <rect x="60"  y="210" width="10" height="10" fill="#1d4ed8" rx="2"/><text x="74"  y="219" font-size="11" fill="#374151">Coal</text>
+          <rect x="120" y="210" width="10" height="10" fill="#3b82f6" rx="2"/><text x="134" y="219" font-size="11" fill="#374151">Oil</text>
+          <rect x="170" y="210" width="10" height="10" fill="#93c5fd" rx="2"/><text x="184" y="219" font-size="11" fill="#374151">Gas</text>
+          <rect x="220" y="210" width="10" height="10" fill="#bfdbfe" rx="2"/><text x="234" y="219" font-size="11" fill="#374151">Nuclear</text>
+          <rect x="300" y="210" width="10" height="10" fill="#10b981" rx="2"/><text x="314" y="219" font-size="11" fill="#374151">Renewables (2015 only)</text>
+          <text x="163" y="68"  font-size="11" fill="#fff" font-weight="600">45%</text>
+          <text x="200" y="140" font-size="11" fill="#fff" font-weight="600">30%</text>
+          <text x="137" y="185" font-size="11" fill="#1d4ed8" font-weight="600">15%</text>
+          <text x="98"  y="120" font-size="11" fill="#1d4ed8" font-weight="600">10%</text>
+          <text x="433" y="68"  font-size="11" fill="#fff" font-weight="600">20%</text>
+          <text x="470" y="125" font-size="11" fill="#fff" font-weight="600">25%</text>
+          <text x="455" y="182" font-size="11" fill="#1d4ed8" font-weight="600">20%</text>
+          <text x="362" y="180" font-size="11" fill="#1d4ed8" font-weight="600">15%</text>
+          <text x="358" y="100" font-size="11" fill="#065f46" font-weight="600">20%</text>
+        </svg>`
+      },
+      {
+        title: 'Tourist Attractions Visited in the UK (1999–2003)',
+        q: 'The table below shows the results of a survey about types of tourist attractions visited in the UK between 1999 and 2003. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chart: `<svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <rect x="10" y="10" width="540" height="32" fill="#1e40af" rx="6"/>
+          <text x="95"  y="31" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">Attraction Type</text>
+          <text x="235" y="31" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">1999</text>
+          <text x="325" y="31" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">2000</text>
+          <text x="415" y="31" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">2001</text>
+          <text x="505" y="31" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">2003</text>
+          <rect x="10" y="42" width="540" height="28" fill="#f8faff"/>
+          <text x="95"  y="61" text-anchor="middle" font-size="11" fill="#374151">Theme Parks</text>
+          <text x="235" y="61" text-anchor="middle" font-size="11" fill="#374151">15.5m</text>
+          <text x="325" y="61" text-anchor="middle" font-size="11" fill="#374151">16.1m</text>
+          <text x="415" y="61" text-anchor="middle" font-size="11" fill="#374151">15.9m</text>
+          <text x="505" y="61" text-anchor="middle" font-size="11" fill="#374151">14.8m</text>
+          <rect x="10" y="70" width="540" height="28" fill="#fff"/>
+          <text x="95"  y="89" text-anchor="middle" font-size="11" fill="#374151">Museums &amp; Galleries</text>
+          <text x="235" y="89" text-anchor="middle" font-size="11" fill="#374151">24.2m</text>
+          <text x="325" y="89" text-anchor="middle" font-size="11" fill="#374151">26.0m</text>
+          <text x="415" y="89" text-anchor="middle" font-size="11" fill="#374151">25.1m</text>
+          <text x="505" y="89" text-anchor="middle" font-size="11" fill="#374151">27.3m</text>
+          <rect x="10" y="98" width="540" height="28" fill="#f8faff"/>
+          <text x="95"  y="117" text-anchor="middle" font-size="11" fill="#374151">Historic Houses</text>
+          <text x="235" y="117" text-anchor="middle" font-size="11" fill="#374151">35.0m</text>
+          <text x="325" y="117" text-anchor="middle" font-size="11" fill="#374151">36.2m</text>
+          <text x="415" y="117" text-anchor="middle" font-size="11" fill="#374151">34.8m</text>
+          <text x="505" y="117" text-anchor="middle" font-size="11" fill="#374151">33.1m</text>
+          <rect x="10" y="126" width="540" height="28" fill="#fff"/>
+          <text x="95"  y="145" text-anchor="middle" font-size="11" fill="#374151">Gardens</text>
+          <text x="235" y="145" text-anchor="middle" font-size="11" fill="#374151">9.8m</text>
+          <text x="325" y="145" text-anchor="middle" font-size="11" fill="#374151">10.4m</text>
+          <text x="415" y="145" text-anchor="middle" font-size="11" fill="#374151">11.1m</text>
+          <text x="505" y="145" text-anchor="middle" font-size="11" fill="#374151">12.0m</text>
+          <rect x="10" y="154" width="540" height="28" fill="#f8faff"/>
+          <text x="95"  y="173" text-anchor="middle" font-size="11" fill="#374151">Wildlife Parks &amp; Zoos</text>
+          <text x="235" y="173" text-anchor="middle" font-size="11" fill="#374151">11.9m</text>
+          <text x="325" y="173" text-anchor="middle" font-size="11" fill="#374151">12.3m</text>
+          <text x="415" y="173" text-anchor="middle" font-size="11" fill="#374151">11.7m</text>
+          <text x="505" y="173" text-anchor="middle" font-size="11" fill="#374151">11.4m</text>
+          <rect x="10" y="10" width="540" height="172" fill="none" stroke="#e5e7eb" stroke-width="1" rx="6"/>
+          <line x1="185" y1="10" x2="185" y2="182" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="275" y1="10" x2="275" y2="182" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="365" y1="10" x2="365" y2="182" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="455" y1="10" x2="455" y2="182" stroke="#e5e7eb" stroke-width="1"/>
+          <text x="280" y="202" text-anchor="middle" font-size="11" fill="#6b7280">Figures show number of visits (millions)</text>
+        </svg>`
+      },
+      {
+        title: 'How Solar Panels Generate Electricity',
+        q: 'The diagram below shows how solar panels convert sunlight into electricity for household use. Summarise the information by selecting and reporting the main features.',
+        chart: `<svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#6b7280"/>
+            </marker>
+          </defs>
+          <circle cx="50" cy="105" r="30" fill="#fef9c3" stroke="#fbbf24" stroke-width="2"/>
+          <text x="50" y="100" text-anchor="middle" font-size="18" fill="#f59e0b">☀️</text>
+          <text x="50" y="148" text-anchor="middle" font-size="11" fill="#374151" font-weight="600">Sunlight</text>
+          <line x1="82" y1="105" x2="118" y2="105" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="120" y="75" width="80" height="60" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" rx="8"/>
+          <text x="160" y="102" text-anchor="middle" font-size="11" fill="#1e40af" font-weight="700">Solar</text>
+          <text x="160" y="117" text-anchor="middle" font-size="11" fill="#1e40af" font-weight="700">Panel</text>
+          <text x="160" y="148" text-anchor="middle" font-size="11" fill="#374151" font-weight="600">DC Power</text>
+          <line x1="202" y1="105" x2="238" y2="105" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="240" y="75" width="80" height="60" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" rx="8"/>
+          <text x="280" y="102" text-anchor="middle" font-size="11" fill="#5b21b6" font-weight="700">Inverter</text>
+          <text x="280" y="117" text-anchor="middle" font-size="11" fill="#5b21b6" font-weight="700">Unit</text>
+          <text x="280" y="148" text-anchor="middle" font-size="11" fill="#374151" font-weight="600">AC Power</text>
+          <line x1="322" y1="105" x2="358" y2="105" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="360" y="75" width="80" height="60" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="8"/>
+          <text x="400" y="102" text-anchor="middle" font-size="11" fill="#065f46" font-weight="700">Electricity</text>
+          <text x="400" y="117" text-anchor="middle" font-size="11" fill="#065f46" font-weight="700">Meter</text>
+          <text x="400" y="148" text-anchor="middle" font-size="11" fill="#374151" font-weight="600">Measured</text>
+          <line x1="442" y1="105" x2="478" y2="105" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="480" y="75" width="70" height="60" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="8"/>
+          <text x="515" y="102" text-anchor="middle" font-size="18">🏠</text>
+          <text x="515" y="148" text-anchor="middle" font-size="11" fill="#374151" font-weight="600">Household</text>
+          <text x="160" y="68" text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="700">Step 1</text>
+          <text x="280" y="68" text-anchor="middle" font-size="10" fill="#7c3aed" font-weight="700">Step 2</text>
+          <text x="400" y="68" text-anchor="middle" font-size="10" fill="#10b981" font-weight="700">Step 3</text>
+          <text x="515" y="68" text-anchor="middle" font-size="10" fill="#f59e0b" font-weight="700">Step 4</text>
+          <text x="280" y="190" text-anchor="middle" font-size="11" fill="#6b7280">Excess electricity can be exported to the national grid</text>
+        </svg>`
+      },
+      {
+        title: 'Population Growth: Urban vs Rural (1950–2020)',
+        q: 'The graph below shows the urban and rural population (in billions) worldwide between 1950 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chart: `<svg viewBox="0 0 560 245" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <line x1="60" y1="20" x2="60" y2="195" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="60" y1="195" x2="545" y2="195" stroke="#e5e7eb" stroke-width="1"/>
+          <line x1="60" y1="155" x2="545" y2="155" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="115" x2="545" y2="115" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="75" x2="545" y2="75" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="60" y1="35" x2="545" y2="35" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="52" y="199" text-anchor="end" font-size="11" fill="#9ca3af">0</text>
+          <text x="52" y="159" text-anchor="end" font-size="11" fill="#9ca3af">1bn</text>
+          <text x="52" y="119" text-anchor="end" font-size="11" fill="#9ca3af">2bn</text>
+          <text x="52" y="79" text-anchor="end" font-size="11" fill="#9ca3af">3bn</text>
+          <text x="52" y="39" text-anchor="end" font-size="11" fill="#9ca3af">4bn</text>
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"
+            points="80,165 150,155 230,141 310,125 380,103 440,67 490,51 545,35"/>
+          <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7,3"
+            points="80,123 150,119 230,115 310,111 380,107 440,111 490,115 545,119"/>
+          <circle cx="80"  cy="165" r="4" fill="#2563eb"/>
+          <circle cx="150" cy="155" r="4" fill="#2563eb"/>
+          <circle cx="230" cy="141" r="4" fill="#2563eb"/>
+          <circle cx="310" cy="125" r="4" fill="#2563eb"/>
+          <circle cx="380" cy="103" r="4" fill="#2563eb"/>
+          <circle cx="440" cy="67"  r="4" fill="#2563eb"/>
+          <circle cx="490" cy="51"  r="4" fill="#2563eb"/>
+          <circle cx="545" cy="35"  r="4" fill="#2563eb"/>
+          <circle cx="80"  cy="123" r="4" fill="#10b981"/>
+          <circle cx="150" cy="119" r="4" fill="#10b981"/>
+          <circle cx="230" cy="115" r="4" fill="#10b981"/>
+          <circle cx="310" cy="111" r="4" fill="#10b981"/>
+          <circle cx="380" cy="107" r="4" fill="#10b981"/>
+          <circle cx="440" cy="111" r="4" fill="#10b981"/>
+          <circle cx="490" cy="115" r="4" fill="#10b981"/>
+          <circle cx="545" cy="119" r="4" fill="#10b981"/>
+          <text x="80"  y="212" text-anchor="middle" font-size="10" fill="#6b7280">1950</text>
+          <text x="150" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1960</text>
+          <text x="230" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1970</text>
+          <text x="310" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1980</text>
+          <text x="380" y="212" text-anchor="middle" font-size="10" fill="#6b7280">1990</text>
+          <text x="440" y="212" text-anchor="middle" font-size="10" fill="#6b7280">2000</text>
+          <text x="490" y="212" text-anchor="middle" font-size="10" fill="#6b7280">2010</text>
+          <text x="545" y="212" text-anchor="middle" font-size="10" fill="#6b7280">2020</text>
+          <rect x="170" y="228" width="14" height="4" fill="#2563eb" rx="2"/>
+          <text x="188" y="234" font-size="11" fill="#374151">Urban population</text>
+          <line x1="310" y1="230" x2="324" y2="230" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,2"/>
+          <text x="328" y="234" font-size="11" fill="#374151">Rural population</text>
+          <text x="14" y="115" text-anchor="middle" font-size="11" fill="#6b7280" transform="rotate(-90,14,115)">Population (billions)</text>
+        </svg>`
+      }
+    ];
+
+    // ─── STATE ────────────────────────────────────────────────────────
+    let curP = null;
+    let tSec = 0;
+    let tInt = null;
+    const MAX_SEC = 20 * 60; // 20 minutes
+
+    // ─── LOAD RANDOM PROMPT ──────────────────────────────────────────
+    function loadPrompt() {
+      curP = T1P[Math.floor(Math.random() * T1P.length)];
+      document.getElementById('question-text').innerHTML = '<p>' + curP.q + '</p>';
+      document.getElementById('chart-type-tag').textContent = curP.type;
+      document.getElementById('chart-title-label').textContent = curP.title;
+      document.getElementById('chart-body').innerHTML = curP.chart;
+    }
+
+    // ─── TIMER ───────────────────────────────────────────────────────
+    function startTimer() {
+      clearInterval(tInt);
+      tSec = 0;
+      tick();
+      tInt = setInterval(tick, 1000);
+    }
+
+    function tick() {
+      const remaining = MAX_SEC - tSec;
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      const el = document.getElementById('t-disp');
+      el.textContent = m + ':' + s;
+      el.className = 'timer' + (remaining <= 120 ? ' warning' : '');
+      tSec++;
+      if (remaining <= 0) {
+        clearInterval(tInt);
+        showToast('Time is up! Submitting your essay...');
+        setTimeout(doSubmit, 1500);
+      }
+    }
+
+    // ─── WORD COUNT ───────────────────────────────────────────────────
+    function onType() {
+      const v = document.getElementById('ta').value.trim();
+      const wc = v ? v.split(/\s+/).filter(Boolean).length : 0;
+      const el = document.getElementById('wc-el');
+      el.textContent = 'Words: ' + wc;
+      el.className = 'words' + (wc >= 150 ? ' ok' : '');
+    }
+
+    // ─── SUBMIT ───────────────────────────────────────────────────────
+    async function doSubmit() {
+      const content = document.getElementById('ta').value.trim();
+      const wc = content ? content.split(/\s+/).filter(Boolean).length : 0;
+      if (wc < 150) {
+        showToast('Please write at least 150 words. (You have: ' + wc + ')');
+        return;
+      }
+      clearInterval(tInt);
+
+      if (!API_KEY || API_KEY === 'YOUR_ANTHROPIC_API_KEY_HERE') {
+        showToast('Please paste your Anthropic API key in the script section.');
+        return;
+      }
+
+      const msgs = [
+        'AI Examiner is reading your essay',
+        'Evaluating Task Achievement',
+        'Checking Coherence & Cohesion',
+        'Analysing Lexical Resource',
+        'Calculating Band Score'
+      ];
+      let mi = 0;
+      setOv(msgs[0]);
+      document.getElementById('ov').classList.add('on');
+      const mi2 = setInterval(() => { mi = (mi + 1) % msgs.length; setOv(msgs[mi]); }, 2100);
+
+      try {
+        const fb = await callAI(curP.q, content, curP.type);
+        clearInterval(mi2);
+        document.getElementById('ov').classList.remove('on');
+        showFeedback({ prompt: curP.q, promptType: curP.type, content, wordCount: wc, feedback: fb });
+      } catch (e) {
+        clearInterval(mi2);
+        document.getElementById('ov').classList.remove('on');
+        showToast('Error: ' + e.message);
+        startTimer(); // resume timer on error
+      }
+    }
+
+    function setOv(m) {
+      document.getElementById('ov-msg').innerHTML = m + '<span class="dots"></span>';
+    }
+
+    // ─── AI EVALUATION ────────────────────────────────────────────────
+    async function callAI(prompt, content, chartType) {
+      const wc = content.split(/\s+/).filter(Boolean).length;
+      const sys = `You are a highly experienced IELTS examiner with 20+ years marking Academic Writing papers. Evaluate strictly using official IELTS band descriptors for all four criteria. Be honest, specific and constructive. Respond ONLY with valid JSON — no text before or after.`;
+      const usr = `Evaluate this IELTS Academic Writing Task 1 (${chartType} description).
+
+TASK PROMPT: ${prompt}
+CANDIDATE ESSAY (${wc} words): ${content}
+
+Score each criterion 0–9 (0.5 increments allowed). overallBand = mean of 4 scores rounded to nearest 0.5.
+
+Return ONLY this JSON:
+{
+  "taskAchievement":{"score":<0-9>,"comment":"<3 specific sentences>"},
+  "coherenceCohesion":{"score":<0-9>,"comment":"<3 sentences>"},
+  "lexicalResource":{"score":<0-9>,"comment":"<3 sentences>"},
+  "grammaticalRange":{"score":<0-9>,"comment":"<3 sentences>"},
+  "overallBand":<number>,
+  "overallFeedback":"<4-5 sentences>",
+  "strengths":["<strength 1>","<strength 2>","<strength 3>"],
+  "improvements":["<improvement 1>","<improvement 2>","<improvement 3>"],
+  "correctedEssay":"<Full essay with every error marked as [WRONG→CORRECT].>"
+}`;
+
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': API_KEY,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 2500,
+          system: sys,
+          messages: [{ role: 'user', content: usr }]
+        })
+      });
+
+      if (!r.ok) {
+        const e = await r.json();
+        throw new Error(e.error?.message || 'API error ' + r.status);
+      }
+      const d = await r.json();
+      const raw = d.content[0].text.replace(/```json|```/g, '').trim();
+      return JSON.parse(raw);
+    }
+
+    // ─── SHOW FEEDBACK ────────────────────────────────────────────────
+    function showFeedback(essay) {
+      document.getElementById('editor-page').style.display = 'none';
+      document.getElementById('feedback-page').classList.add('visible');
+
+      const fb = essay.feedback;
+      const b = fb.overallBand;
+      const col = b >= 7 ? '#10b981' : b >= 5.5 ? '#f59e0b' : '#ef4444';
+
+      document.getElementById('b-num').textContent = b;
+      document.getElementById('b-num').style.color = col;
+      document.getElementById('b-ring').style.borderColor = col;
+      document.getElementById('fb-meta').textContent = 'Task 1 · ' + essay.promptType + ' · ' + essay.wordCount + ' words';
+      document.getElementById('fb-prompt').innerHTML = '<strong style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:8px">Task Prompt</strong>' + essay.prompt;
+
+      const crits = [
+        { k: 'taskAchievement', l: 'Task Achievement' },
+        { k: 'coherenceCohesion', l: 'Coherence & Cohesion' },
+        { k: 'lexicalResource', l: 'Lexical Resource' },
+        { k: 'grammaticalRange', l: 'Grammatical Range & Accuracy' }
+      ];
+
+      document.getElementById('crit-g').innerHTML = crits.map(c => {
+        const sc = fb[c.k].score;
+        const pct = (sc / 9) * 100;
+        const cl = sc >= 7 ? '#10b981' : sc >= 5.5 ? '#f59e0b' : '#ef4444';
+        return `<div class="cc">
+          <div class="cc-top"><div class="cc-name">${c.l}</div><div class="cc-sc" style="color:${cl}">${sc}</div></div>
+          <div class="bar-bg"><div class="bar-f" style="width:${pct}%;background:${cl}"></div></div>
+          <div class="cc-cm">${fb[c.k].comment}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('fb-str').innerHTML = (fb.strengths || []).map(s => `<span class="tag tg">${s}</span>`).join('');
+      document.getElementById('fb-imp').innerHTML = (fb.improvements || []).map(s => `<span class="tag tr">${s}</span>`).join('');
+      document.getElementById('fb-overall').textContent = fb.overallFeedback;
+
+      const corr = (fb.correctedEssay || essay.content)
+        .replace(/\[([^\]]+?)→([^\]]+?)\]/g, '<span class="err" title="Original: $1">$2</span>');
+      document.getElementById('fb-corr').innerHTML = corr;
+      document.getElementById('fb-orig').textContent = essay.content;
+
+      window.scrollTo(0, 0);
+    }
+
+    // ─── TRY AGAIN ────────────────────────────────────────────────────
+    function startNew() {
+      document.getElementById('feedback-page').classList.remove('visible');
+      document.getElementById('editor-page').style.display = '';
+      document.getElementById('ta').value = '';
+      document.getElementById('wc-el').textContent = 'Words: 0';
+      document.getElementById('wc-el').className = 'words';
+      loadPrompt();
+      startTimer();
+    }
+
+    // ─── UTILS ────────────────────────────────────────────────────────
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m;
+      t.classList.add('on');
+      setTimeout(() => t.classList.remove('on'), 4000);
+    }
+
+    // ─── INIT (runs on every page load / refresh) ─────────────────────
+    loadPrompt();
+    startTimer();
+  </script>
+
+</body>
+</html>

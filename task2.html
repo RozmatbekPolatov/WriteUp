@@ -1,0 +1,678 @@
+<html lang="en">
+
+
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>IELTS Academic Writing Task 2</title>
+
+  <style>
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+      font-family: sans-serif;
+
+    }
+
+
+
+    body {
+
+      background: #f5f5f5;
+
+    }
+
+
+
+    /* HEADER */
+
+    .header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      padding: 12px 20px;
+
+      background: white;
+
+      border-bottom: 1px solid #ddd;
+
+    }
+
+
+
+    .left {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+
+
+    .id {
+
+      color: #666;
+
+    }
+
+
+
+    .right {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+
+
+    .start {
+
+      background: red;
+
+      color: white;
+
+      border: none;
+
+      padding: 6px 12px;
+
+      border-radius: 4px;
+
+    }
+
+
+
+    .time {
+
+      font-size: 20px;
+
+      font-weight: bold;
+
+    }
+
+
+
+    /* MAIN */
+
+    .container {
+
+      display: flex;
+
+      height: calc(100vh - 60px);
+
+    }
+
+
+
+    /* LEFT PANEL */
+
+    .left-panel {
+
+      width: 50%;
+
+      padding: 20px;
+
+      overflow-y: auto;
+
+    }
+
+
+
+    /* RIGHT PANEL */
+
+    .right-panel {
+
+      width: 50%;
+
+      padding: 20px;
+
+    }
+
+
+
+    /* DIVIDER */
+
+    .divider {
+
+      width: 1px;
+
+      background: #ccc;
+
+    }
+
+
+
+    .back {
+
+      padding: 8px;
+
+      border: none;
+
+      border-radius: 5px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+    }
+
+
+
+    .back:hover {
+
+      background: #dededf;
+
+    }
+
+
+
+
+
+    /* BOX */
+
+    .task-box {
+
+      background: #f1f2ec;
+
+      padding: 15px;
+
+      border-radius: 6px;
+
+      margin-bottom: 15px;
+
+      border: 1px solid #ccc;
+
+    }
+
+
+
+    .question {
+
+      margin-bottom: 15px;
+
+      font-size: 17px;
+
+    }
+
+
+
+    .tags {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      margin-top: 12px;
+
+    }
+
+
+
+    .tags span {
+
+      background: #eee;
+
+      padding: 5px 10px;
+
+      border-radius: 20px;
+
+      font-size: 12px;
+
+    }
+
+
+
+    .question-type-badge {
+
+      display: inline-block;
+
+      background: #f5f3ff;
+
+      color: #7c3aed;
+
+      padding: 3px 12px;
+
+      border-radius: 99px;
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    /* TEXTAREA */
+
+    textarea {
+
+      width: 100%;
+
+      height: 80%;
+
+      padding: 10px;
+
+      border: 1px solid #ccc;
+
+      border-radius: 6px;
+
+      resize: none;
+
+    }
+
+
+
+    .words {
+
+      margin-top: 10px;
+
+      color: #666;
+
+      font-size: 14px;
+
+    }
+
+
+
+    .words.enough {
+
+      color: #059669;
+
+      font-weight: 700;
+
+    }
+
+
+
+    .footer {
+      justify-content: space-between;
+      position: fixed;
+
+      bottom: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 50px;
+
+      background: #e9e9e9;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 12px;
+
+      font-weight: bold;
+
+      border-top: 1px solid #ccc;
+
+      font-size: 18px;
+
+    }
+
+
+
+    .footer .check {
+
+      position: absolute;
+
+      right: 0px;
+
+      padding: 7px 25px;
+
+      font-size: 25px;
+
+      background: #fff;
+
+      border: none;
+
+      cursor: pointer;
+
+    }
+
+
+
+    #essay-area {
+
+      font-size: 17px;
+
+      padding-top: 15px;
+
+      padding-left: 15px;
+
+    }
+
+    .previous {
+      position: absolute;
+      left: 0px;
+      padding: 10px 28px;
+      font-size: 25px;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+
+
+<body>
+
+
+
+  <header class="header">
+
+    <div class="left">
+
+      <button class="back" onclick="window.location.href = './index.html'">← Back</button>
+
+
+
+    </div>
+
+
+
+    <div class="right">
+
+      <span class="time" id="timer">40:00</span>
+
+    </div>
+
+  </header>
+
+
+
+  <main class="container">
+
+
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+
+
+      <div class="task-box">
+
+        <h3>Task 2</h3>
+
+        <p>You should spend about 40 minutes on this task. Write at least 250 words.</p>
+
+      </div>
+
+
+
+      <div class="question">
+
+        <div class="question-type-badge" id="q-type-badge">Opinion</div>
+
+        <p id="question-text">
+
+          <strong></strong>
+
+        </p>
+
+        <div class="tags" id="q-tags"></div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- DIVIDER -->
+
+    <div class="divider"></div>
+
+
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+      <textarea id="essay-area" placeholder="Start writing your essay here..."></textarea>
+
+      <p class="words" id="word-count">Words: 0</p>
+
+    </div>
+
+  </main>
+
+
+
+  <div class="footer">
+    <button class="previous" id="ta" onclick="window.location.href = `./task1.html`"><</button> <div>
+      <span>Task 2</span></div>
+  <button class="check" id="ta" onclick="doSubmit()">✔</button>
+  </div>
+
+
+
+  <script>
+    // ─── TASK 2 PROMPTS ───────────────────────────────────────────────
+
+    const T2P = [{
+
+        q: 'Some people believe that it is best to accept a bad situation, such as an unsatisfactory job or shortage of money. Others argue that it is better to try to improve such situations. Discuss both views and give your own opinion.'
+
+      },
+
+      {
+
+        q: 'In many countries, the number of animals and plants is declining rapidly. Why do you think this is happening? How can this issue best be addressed?'
+
+      },
+
+      {
+
+        q: 'Some people think that the best way to reduce crime is to give longer prison sentences. Others believe there are better alternative ways. To what extent do you agree or disagree?'
+
+      },
+
+      {
+
+        q: 'Many people believe that international tourism has a negative effect on both the host country and tourists themselves. To what extent do you agree or disagree?'
+
+      },
+
+      {
+
+        q: 'Some people say that the Internet is making the world smaller by bringing people together. To what extent do you agree that the Internet is making it easier for people to communicate?'
+
+      },
+
+      {
+
+        q: 'More and more people are becoming seriously overweight. Some think a solution is to increase the price of fattening foods. Do you agree or disagree? What other solutions can you suggest?'
+
+      },
+
+      {
+
+        q: 'Modern buildings change the character and appearance of towns and cities. The government should insist that new buildings be built in traditional styles to protect cultural identity. To what extent do you agree or disagree?'
+
+      }
+
+    ];
+
+
+
+    // ─── LOAD A RANDOM QUESTION ON PAGE LOAD ─────────────────────────
+
+    function loadNewQuestion() {
+
+      const idx = Math.floor(Math.random() * T2P.length);
+
+      const prompt = T2P[idx];
+
+      document.getElementById('q-type-badge').textContent = prompt.type;
+
+      document.getElementById('question-text').innerHTML = '<strong>' + prompt.q + '</strong>';
+
+    }
+
+
+
+    // Har safar sahifa ochilganda (refresh yoki qayta kirish) yangi savol
+
+    loadNewQuestion();
+
+
+
+    // ─── WORD COUNTER ─────────────────────────────────────────────────
+
+    const textarea = document.getElementById('essay-area');
+
+    const wordCountEl = document.getElementById('word-count');
+
+    const MIN_WORDS = 250;
+
+
+
+    textarea.addEventListener('input', function () {
+
+      const text = this.value.trim();
+
+      const count = text ? text.split(/\s+/).filter(Boolean).length : 0;
+
+      wordCountEl.textContent = 'Words: ' + count;
+
+      if (count >= MIN_WORDS) {
+
+        wordCountEl.classList.add('enough');
+
+        wordCountEl.textContent = 'Words: ' + count + ' ✓';
+
+      } else {
+
+        wordCountEl.classList.remove('enough');
+
+      }
+
+    });
+
+
+
+    // ─── TIMER ────────────────────────────────────────────────────────
+
+    let time = 40 * 60;
+
+
+
+    function updateTimer() {
+
+      let minutes = Math.floor(time / 60);
+
+      let seconds = time % 60;
+
+      seconds = seconds < 10 ? '0' + seconds : seconds;
+
+      document.getElementById('timer').innerText = minutes + ':' + seconds;
+
+    }
+
+
+
+    let countdown = setInterval(() => {
+
+      if (time > 0) {
+
+        time--;
+
+        updateTimer();
+
+      } else {
+
+        clearInterval(countdown);
+
+        alert('Time is up!');
+
+      }
+
+    }, 1000);
+
+
+
+    updateTimer();
+
+
+    async function doSubmit() {
+      const content = document.getElementById('essay-area').value.trim();
+      const wc = content ? content.split(/\s+/).filter(Boolean).length : 0;
+      if (wc < 250) {
+        showToast('Please write at least 150 words. (You have: ' + wc + ')');
+        return;
+      }
+      clearInterval(tInt);
+
+      if (!API_KEY || API_KEY === 'YOUR_ANTHROPIC_API_KEY_HERE') {
+        showToast('Please paste your Anthropic API key in the script section.');
+        return;
+      }
+
+      const msgs = [
+        'AI Examiner is reading your essay',
+        'Evaluating Task Achievement',
+        'Checking Coherence & Cohesion',
+        'Analysing Lexical Resource',
+        'Calculating Band Score'
+      ];
+      let mi = 0;
+      setOv(msgs[0]);
+      document.getElementById('ov').classList.add('on');
+      const mi2 = setInterval(() => {
+        mi = (mi + 1) % msgs.length;
+        setOv(msgs[mi]);
+      }, 2100);
+
+      try {
+        const fb = await callAI(curP.q, content, curP.type);
+        clearInterval(mi2);
+        document.getElementById('ov').classList.remove('on');
+        showFeedback({
+          prompt: curP.q,
+          promptType: curP.type,
+          content,
+          wordCount: wc,
+          feedback: fb
+        });
+      } catch (e) {
+        clearInterval(mi2);
+        document.getElementById('ov').classList.remove('on');
+        showToast('Error: ' + e.message);
+        startTimer(); // resume timer on error
+      }
+    }
+  </script>
+
+
+
+</body>
+
+
+
+</html>
